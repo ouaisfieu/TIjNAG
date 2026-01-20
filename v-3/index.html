@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ PLAIDOYER CITOYEN — Poste de Travail v3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --mint: #7fffd4; --mint-dim: rgba(127,255,212,0.15); --mint-glow: rgba(127,255,212,0.4);
+    --lilac: #c8a2ff; --lilac-dim: rgba(200,162,255,0.15); --lilac-glow: rgba(200,162,255,0.4);
+    --bg-0: #050508; --bg-1: #0a0a0f; --bg-2: #101018; --bg-3: #16161f; --bg-4: #1c1c28;
+    --text-1: #f0f0ff; --text-2: #a0a0c0; --text-3: #606080;
+    --danger: #ff4757; --success: #2ed573; --warning: #ffa502; --info: #00d9ff;
+    --border: rgba(127,255,212,0.15); --radius: 8px; --transition: 0.2s ease;
+}
+[data-theme="console"] {
+    --mint: #00ff00; --lilac: #00ff00; --bg-0: #000; --bg-1: #001100; --bg-2: #002200;
+    --bg-3: #003300; --bg-4: #004400; --text-1: #00ff00; --text-2: #00cc00; --text-3: #008800;
+    --border: rgba(0,255,0,0.2);
+}
+[data-theme="neon"] {
+    --mint: #00ffff; --lilac: #ff00ff; --bg-0: #0a0010; --bg-1: #150020; --bg-2: #200030;
+    --bg-3: #2a0045; --bg-4: #350055; --text-1: #fff; --text-2: #ff66ff; --text-3: #8844aa;
+    --border: rgba(255,0,255,0.25);
+}
+[data-theme="80s"] {
+    --mint: #ff6ec7; --lilac: #00ced1; --bg-0: #1a0a2e; --bg-1: #2d1b4e; --bg-2: #3d2a5e;
+    --bg-3: #4a3268; --bg-4: #5a4278; --text-1: #fff8dc; --text-2: #ffb6c1; --text-3: #9370db;
+    --border: rgba(255,110,199,0.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 15px; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--bg-0); color: var(--text-1); min-height: 100vh; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--mint-dim); border-radius: 4px; }
+::selection { background: var(--mint); color: var(--bg-0); }
+
+/* === LAYOUT === */
+.app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+.header { background: var(--bg-1); border-bottom: 1px solid var(--border); padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.1rem; }
+.logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--mint), var(--lilac)); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.logo span { background: linear-gradient(90deg, var(--mint), var(--lilac)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+.main { display: grid; grid-template-columns: 280px 1fr 350px; overflow: hidden; }
+@media (max-width: 1200px) { .main { grid-template-columns: 250px 1fr; } .sidebar-right { display: none; } }
+@media (max-width: 768px) { .main { grid-template-columns: 1fr; } .sidebar-left { display: none; } }
+
+/* === SIDEBAR LEFT === */
+.sidebar-left { background: var(--bg-1); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.sidebar-header { padding: 1rem; border-bottom: 1px solid var(--border); }
+.sidebar-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-3); margin-bottom: 0.75rem; }
+.file-list { flex: 1; overflow-y: auto; padding: 0.5rem; }
+.file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); cursor: pointer; transition: var(--transition); margin-bottom: 2px; font-size: 0.85rem; }
+.file-item:hover { background: var(--bg-3); }
+.file-item.active { background: var(--mint-dim); color: var(--mint); }
+.file-icon { font-size: 1rem; opacity: 0.7; }
+.file-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-badge { font-size: 0.65rem; padding: 2px 6px; background: var(--bg-4); border-radius: 10px; color: var(--text-3); }
+.file-actions { opacity: 0; display: flex; gap: 2px; }
+.file-item:hover .file-actions { opacity: 1; }
+.file-action-btn { background: none; border: none; cursor: pointer; padding: 2px; font-size: 0.8rem; opacity: 0.6; }
+.file-action-btn:hover { opacity: 1; }
+
+/* === MAIN CONTENT === */
+.content { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-2); }
+.content-header { padding: 0.75rem 1rem; background: var(--bg-1); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.content-title { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.content-toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.content-body { flex: 1; overflow: auto; padding: 1rem; }
+
+/* === SIDEBAR RIGHT === */
+.sidebar-right { background: var(--bg-1); border-left: 1px solid var(--border); overflow-y: auto; padding: 1rem; }
+.panel { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1rem; }
+.panel-header { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+.panel-body { padding: 1rem; }
+
+/* === BUTTONS === */
+.btn { font-family: inherit; font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.4rem; background: var(--bg-3); color: var(--text-1); }
+.btn:hover { background: var(--bg-4); border-color: var(--mint); }
+.btn-primary { background: var(--mint); color: var(--bg-0); border-color: var(--mint); }
+.btn-primary:hover { box-shadow: 0 0 15px var(--mint-glow); }
+.btn-danger { background: var(--danger); color: white; border-color: var(--danger); }
+.btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+.btn-icon { padding: 0.4rem; min-width: 32px; justify-content: center; }
+
+/* === INPUTS === */
+.input, .textarea, .select { font-family: inherit; font-size: 0.9rem; padding: 0.6rem 0.8rem; background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-1); width: 100%; transition: var(--transition); }
+.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint-dim); }
+.textarea { min-height: 100px; resize: vertical; font-family: 'JetBrains Mono', monospace; line-height: 1.5; }
+.search-box { position: relative; }
+.search-box input { padding-left: 2rem; }
+.search-box::before { content: '🔍'; position: absolute; left: 0.6rem; top: 50%; transform: translateY(-50%); font-size: 0.8rem; opacity: 0.5; }
+
+/* === TABS === */
+.tabs { display: flex; gap: 2px; background: var(--bg-1); padding: 4px; border-radius: var(--radius); }
+.tab { font-size: 0.8rem; padding: 0.5rem 1rem; border: none; background: transparent; color: var(--text-2); cursor: pointer; border-radius: 6px; transition: var(--transition); }
+.tab:hover { color: var(--text-1); background: var(--bg-3); }
+.tab.active { background: var(--mint-dim); color: var(--mint); }
+
+/* === THEME SWITCHER === */
+.theme-switcher { display: flex; gap: 2px; }
+.theme-btn { width: 28px; height: 28px; border: none; border-radius: 4px; background: var(--bg-3); cursor: pointer; font-size: 0.9rem; transition: var(--transition); }
+.theme-btn:hover { background: var(--bg-4); }
+.theme-btn.active { background: var(--mint-dim); box-shadow: 0 0 8px var(--mint-glow); }
+
+/* === DROP ZONE === */
+.drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; transition: var(--transition); cursor: pointer; }
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--mint); background: var(--mint-dim); }
+.drop-zone-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.5; }
+.drop-zone-text { color: var(--text-2); margin-bottom: 0.25rem; }
+.drop-zone-hint { font-size: 0.75rem; color: var(--text-3); }
+
+/* === TABLE === */
+.table-container { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg-3); font-weight: 600; position: sticky; top: 0; z-index: 1; }
+tr:hover { background: var(--bg-3); }
+td input, td textarea { background: transparent; border: none; color: inherit; width: 100%; padding: 0; font-family: inherit; font-size: inherit; }
+td input:focus, td textarea:focus { outline: none; background: var(--bg-1); padding: 0.3rem; margin: -0.3rem; border-radius: 4px; }
+.row-actions { display: flex; gap: 4px; opacity: 0; }
+tr:hover .row-actions { opacity: 1; }
+
+/* === FLASHCARD === */
+.flashcard-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; }
+.flashcard { width: 100%; max-width: 600px; min-height: 250px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; cursor: pointer; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-face { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; backface-visibility: hidden; }
+.flashcard-back { position: absolute; inset: 0; padding: 2rem; transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--mint-dim), var(--lilac-dim)); border-radius: 16px; }
+.flashcard-question { font-size: 1.2rem; line-height: 1.6; }
+.flashcard-answer { font-size: 1.1rem; color: var(--mint); }
+.flashcard-controls { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.flashcard-counter { margin-top: 1rem; color: var(--text-3); font-size: 0.85rem; }
+.flashcard-progress { width: 100%; max-width: 600px; height: 6px; background: var(--bg-1); border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+.flashcard-progress-bar { height: 100%; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width 0.3s; }
+
+/* === JSON TREE === */
+.json-tree { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.6; }
+.json-key { color: var(--lilac); }
+.json-string { color: var(--success); }
+.json-number { color: var(--warning); }
+.json-boolean { color: var(--info); }
+.json-null { color: var(--text-3); }
+.json-bracket { color: var(--text-3); }
+.json-toggle { cursor: pointer; user-select: none; padding: 0 4px; }
+.json-toggle:hover { background: var(--bg-3); border-radius: 2px; }
+.json-collapsed > .json-children { display: none; }
+.json-collapsed > .json-toggle::before { content: '▶ '; }
+.json-expanded > .json-toggle::before { content: '▼ '; }
+.json-children { margin-left: 1.5rem; border-left: 1px solid var(--border); padding-left: 0.5rem; }
+.json-editable { background: transparent; border: none; color: inherit; font: inherit; padding: 0; min-width: 50px; }
+.json-editable:focus { outline: none; background: var(--bg-1); padding: 2px 4px; margin: -2px -4px; border-radius: 2px; }
+
+/* === MARKDOWN PREVIEW === */
+.md-preview { line-height: 1.8; }
+.md-preview h1, .md-preview h2, .md-preview h3 { color: var(--mint); margin: 1.5rem 0 0.75rem; }
+.md-preview h1 { font-size: 1.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.md-preview h2 { font-size: 1.4rem; }
+.md-preview h3 { font-size: 1.1rem; }
+.md-preview p { margin-bottom: 1rem; }
+.md-preview ul, .md-preview ol { margin: 0.5rem 0 1rem 1.5rem; }
+.md-preview li { margin-bottom: 0.3rem; }
+.md-preview code { background: var(--bg-1); padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+.md-preview pre { background: var(--bg-1); padding: 1rem; border-radius: var(--radius); overflow-x: auto; margin: 1rem 0; }
+.md-preview blockquote { border-left: 3px solid var(--lilac); padding-left: 1rem; margin: 1rem 0; color: var(--text-2); font-style: italic; }
+.md-preview table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+.md-preview th, .md-preview td { border: 1px solid var(--border); padding: 0.5rem; }
+.md-preview strong { color: var(--text-1); }
+.md-preview em { color: var(--lilac); }
+
+/* === EDITOR === */
+.editor-container { display: flex; flex-direction: column; height: 100%; }
+.editor-tabs { display: flex; background: var(--bg-1); border-bottom: 1px solid var(--border); }
+.editor-tab { padding: 0.5rem 1rem; font-size: 0.8rem; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text-2); transition: var(--transition); }
+.editor-tab:hover { color: var(--text-1); }
+.editor-tab.active { color: var(--mint); border-bottom-color: var(--mint); }
+.editor-content { flex: 1; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.editor-content.preview-only { grid-template-columns: 1fr; }
+.editor-content.source-only { grid-template-columns: 1fr; }
+.editor-source, .editor-preview { overflow: auto; padding: 1rem; }
+.editor-source { background: var(--bg-1); border-right: 1px solid var(--border); }
+.editor-source textarea { height: 100%; min-height: 300px; background: transparent; border: none; resize: none; }
+.editor-source textarea:focus { box-shadow: none; }
+
+/* === STATS === */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.stat-card { background: var(--bg-3); border-radius: var(--radius); padding: 0.75rem; text-align: center; }
+.stat-value { font-size: 1.5rem; font-weight: 700; color: var(--mint); }
+.stat-label { font-size: 0.7rem; color: var(--text-3); text-transform: uppercase; }
+
+/* === TOAST === */
+.toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 1000; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast { background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; animation: slideIn 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.toast.success { border-color: var(--success); }
+.toast.error { border-color: var(--danger); }
+.toast.warning { border-color: var(--warning); }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* === MODAL === */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 600px; max-height: 90vh; overflow: hidden; }
+.modal-header { padding: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-weight: 600; }
+.modal-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-2); }
+.modal-body { padding: 1rem; max-height: 60vh; overflow-y: auto; }
+.modal-footer { padding: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* === EMPTY STATE === */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; color: var(--text-3); }
+.empty-state-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.3; }
+.empty-state-text { margin-bottom: 1rem; }
+
+/* === UTILITIES === */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.text-muted { color: var(--text-3); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-sm { font-size: 0.8rem; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">⚔️</div>
+            <span>PLAIDOYER CITOYEN</span>
+        </div>
+        <div class="header-actions">
+            <div class="theme-switcher">
+                <button class="theme-btn active" data-theme="dark" title="Sombre">🌑</button>
+                <button class="theme-btn" data-theme="console" title="Console">💻</button>
+                <button class="theme-btn" data-theme="neon" title="Néon">🌈</button>
+                <button class="theme-btn" data-theme="80s" title="80's">📼</button>
+            </div>
+            <button class="btn" onclick="exportAll()">💾 Tout exporter</button>
+        </div>
+    </header>
+
+    <div class="main">
+        <!-- SIDEBAR LEFT: File Manager -->
+        <aside class="sidebar-left">
+            <div class="sidebar-header">
+                <div class="sidebar-title">📁 Fichiers</div>
+                <div class="search-box">
+                    <input type="text" class="input" placeholder="Rechercher..." id="fileSearch" oninput="filterFiles()">
+                </div>
+            </div>
+            <div class="file-list" id="fileList">
+                <div class="drop-zone" id="sidebarDrop" style="padding: 1rem; margin-bottom: 0.5rem;">
+                    <div style="font-size: 1.5rem; opacity: 0.5;">📥</div>
+                    <div class="text-sm text-muted">Glisser des fichiers</div>
+                </div>
+            </div>
+            <div style="padding: 0.5rem; border-top: 1px solid var(--border);">
+                <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('fileInput').click()">
+                    ➕ Importer fichiers
+                </button>
+                <input type="file" id="fileInput" hidden multiple accept=".json,.csv,.txt,.md,.html">
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+            <div class="content-header" id="contentHeader">
+                <div class="content-title" id="contentTitle">
+                    <span>🏠</span> Bienvenue
+                </div>
+                <div class="content-toolbar" id="contentToolbar"></div>
+            </div>
+            <div class="content-body" id="contentBody">
+                <div class="empty-state" id="welcomeScreen">
+                    <div class="empty-state-icon">📂</div>
+                    <div class="empty-state-text">
+                        <h2 style="margin-bottom: 0.5rem;">Poste de Travail Plaidoyer Citoyen</h2>
+                        <p class="text-muted">Importez des fichiers CSV, JSON, Markdown ou Texte pour commencer</p>
+                    </div>
+                    <div class="drop-zone" id="mainDrop" style="max-width: 500px; margin-top: 1rem;">
+                        <div class="drop-zone-icon">📥</div>
+                        <div class="drop-zone-text">Glisser-déposer vos fichiers ici</div>
+                        <div class="drop-zone-hint">CSV • JSON • MD • TXT • HTML</div>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-primary" onclick="loadDemoData()">🎯 Charger données démo</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- SIDEBAR RIGHT: Context Panel -->
+        <aside class="sidebar-right" id="sidebarRight">
+            <div class="panel">
+                <div class="panel-header">📊 Statistiques</div>
+                <div class="panel-body">
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statFiles">0</div>
+                            <div class="stat-label">Fichiers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statItems">0</div>
+                            <div class="stat-label">Items</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">⚡ Actions rapides</div>
+                <div class="panel-body">
+                    <button class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="newFlashcardSet()">📚 Nouveau jeu de cartes</button>
+                    <button class="btn" style="width: 100%; margin-bottom: 0.5rem;" onclick="newDocument()">📝 Nouveau document</button>
+                    <button class="btn" style="width: 100%;" onclick="newDataset()">📋 Nouveau dataset</button>
+                </div>
+            </div>
+            <div class="panel" id="contextPanel" style="display: none;">
+                <div class="panel-header" id="contextPanelTitle">ℹ️ Détails</div>
+                <div class="panel-body" id="contextPanelBody"></div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Modal</span>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter">
+            <button class="btn" onclick="closeModal()">Annuler</button>
+            <button class="btn btn-primary" id="modalConfirm">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// STATE MANAGEMENT
+// ═══════════════════════════════════════════════════════════════════
+
+const STATE = {
+    files: [],
+    activeFile: null,
+    theme: 'dark'
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// INITIALIZATION
+// ═══════════════════════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    setupEventListeners();
+    renderFileList();
+    updateStats();
+});
+
+function setupEventListeners() {
+    // Theme switcher
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+    });
+    
+    // File input
+    document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+    
+    // Drop zones
+    ['mainDrop', 'sidebarDrop'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+            el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+            el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+            el.addEventListener('click', () => document.getElementById('fileInput').click());
+        }
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey) {
+            if (e.key === 's') { e.preventDefault(); saveActiveFile(); }
+            if (e.key === 'e') { e.preventDefault(); exportActiveFile(); }
+        }
+    });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════════════════════
+
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    STATE.theme = theme;
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === theme);
+    });
+    saveState();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// FILE MANAGEMENT
+// ═══════════════════════════════════════════════════════════════════
+
+function handleFileSelect(e) {
+    handleFiles(e.target.files);
+    e.target.value = '';
+}
+
+function handleFiles(files) {
+    Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const content = e.target.result;
+            const ext = file.name.split('.').pop().toLowerCase();
+            const fileObj = {
+                id: Date.now() + Math.random(),
+                name: file.name,
+                type: ext,
+                content: content,
+                data: null,
+                modified: new Date().toISOString()
+            };
+            
+            // Parse content based on type
+            try {
+                if (ext === 'json') {
+                    fileObj.data = JSON.parse(content);
+                } else if (ext === 'csv') {
+                    fileObj.data = parseCSV(content);
+                }
+            } catch (err) {
+                console.error('Parse error:', err);
+            }
+            
+            STATE.files.push(fileObj);
+            renderFileList();
+            updateStats();
+            saveState();
+            showToast(`📥 ${file.name} importé`, 'success');
+        };
+        reader.readAsText(file);
+    });
+}
+
+function parseCSV(content) {
+    const lines = content.split('\n').filter(l => l.trim());
+    if (lines.length === 0) return [];
+    
+    // Detect delimiter
+    const firstLine = lines[0];
+    const delimiter = firstLine.includes('\t') ? '\t' : ',';
+    
+    // Parse with proper quote handling
+    const parseRow = row => {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
+        
+        for (let i = 0; i < row.length; i++) {
+            const char = row[i];
+            if (char === '"') {
+                if (inQuotes && row[i + 1] === '"') {
+                    current += '"';
+                    i++;
+                } else {
+                    inQuotes = !inQuotes;
+                }
+            } else if (char === delimiter && !inQuotes) {
+                result.push(current.trim());
+                current = '';
+            } else {
+                current += char;
+            }
+        }
+        result.push(current.trim());
+        return result;
+    };
+    
+    // Check if first row is header
+    const firstRow = parseRow(lines[0]);
+    const hasHeader = firstRow.every(cell => isNaN(cell) && cell.length < 100);
+    
+    if (hasHeader && firstRow.length === 2) {
+        // Flashcard format: question, answer
+        return lines.slice(1).map((line, i) => {
+            const cols = parseRow(line);
+            return { id: i + 1, question: cols[0] || '', answer: cols[1] || '' };
+        });
+    } else if (hasHeader) {
+        // Generic CSV with headers
+        const headers = firstRow;
+        return lines.slice(1).map((line, i) => {
+            const cols = parseRow(line);
+            const obj = { id: i + 1 };
+            headers.forEach((h, j) => obj[h] = cols[j] || '');
+            return obj;
+        });
+    } else {
+        // No header, assume flashcards
+        return lines.map((line, i) => {
+            const cols = parseRow(line);
+            return { id: i + 1, question: cols[0] || '', answer: cols[1] || '' };
+        });
+    }
+}
+
+function getFileIcon(type) {
+    const icons = { csv: '📊', json: '📋', md: '📝', txt: '📄', html: '🌐' };
+    return icons[type] || '📁';
+}
+
+function renderFileList() {
+    const container = document.getElementById('fileList');
+    const search = document.getElementById('fileSearch').value.toLowerCase();
+    const dropZone = container.querySelector('.drop-zone');
+    
+    // Keep drop zone, remove other items
+    container.innerHTML = '';
+    container.appendChild(dropZone);
+    
+    const filtered = STATE.files.filter(f => f.name.toLowerCase().includes(search));
+    
+    filtered.forEach(file => {
+        const el = document.createElement('div');
+        el.className = `file-item ${STATE.activeFile?.id === file.id ? 'active' : ''}`;
+        el.innerHTML = `
+            <span class="file-icon">${getFileIcon(file.type)}</span>
+            <span class="file-name" title="${file.name}">${file.name}</span>
+            <span class="file-badge">${file.type.toUpperCase()}</span>
+            <div class="file-actions">
+                <button class="file-action-btn" title="Exporter" onclick="event.stopPropagation(); exportFile(${file.id})">💾</button>
+                <button class="file-action-btn" title="Supprimer" onclick="event.stopPropagation(); deleteFile(${file.id})">🗑️</button>
+            </div>
+        `;
+        el.addEventListener('click', () => openFile(file.id));
+        container.appendChild(el);
+    });
+}
+
+function filterFiles() {
+    renderFileList();
+}
+
+function openFile(id) {
+    const file = STATE.files.find(f => f.id === id);
+    if (!file) return;
+    
+    STATE.activeFile = file;
+    renderFileList();
+    document.getElementById('welcomeScreen')?.remove();
+    
+    const body = document.getElementById('contentBody');
+    const header = document.getElementById('contentTitle');
+    const toolbar = document.getElementById('contentToolbar');
+    
+    header.innerHTML = `<span>${getFileIcon(file.type)}</span> ${file.name}`;
+    
+    if (file.type === 'csv' && file.data) {
+        renderCSVEditor(file, body, toolbar);
+    } else if (file.type === 'json') {
+        renderJSONEditor(file, body, toolbar);
+    } else if (file.type === 'md' || file.type === 'txt') {
+        renderTextEditor(file, body, toolbar);
+    } else {
+        renderRawViewer(file, body, toolbar);
+    }
+    
+    updateContextPanel(file);
+}
+
+function deleteFile(id) {
+    if (!confirm('Supprimer ce fichier ?')) return;
+    STATE.files = STATE.files.filter(f => f.id !== id);
+    if (STATE.activeFile?.id === id) {
+        STATE.activeFile = null;
+        document.getElementById('contentBody').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-text">Sélectionnez un fichier</div></div>';
+        document.getElementById('contentTitle').innerHTML = '<span>🏠</span> Bienvenue';
+        document.getElementById('contentToolbar').innerHTML = '';
+    }
+    renderFileList();
+    updateStats();
+    saveState();
+    showToast('🗑️ Fichier supprimé', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// CSV EDITOR (Flashcards)
+// ═══════════════════════════════════════════════════════════════════
+
+function renderCSVEditor(file, container, toolbar) {
+    const isFlashcard = file.data?.[0] && ('question' in file.data[0] || 'answer' in file.data[0]);
+    
+    toolbar.innerHTML = `
+        <div class="tabs">
+            <button class="tab active" data-view="table">📊 Table</button>
+            ${isFlashcard ? '<button class="tab" data-view="study">🎓 Étude</button>' : ''}
+            <button class="tab" data-view="raw">📝 Brut</button>
+        </div>
+        <button class="btn btn-sm" onclick="addRow()">➕ Ligne</button>
+        <button class="btn btn-sm" onclick="exportFile(${file.id})">💾 Exporter</button>
+    `;
+    
+    toolbar.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            toolbar.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            if (tab.dataset.view === 'study') renderFlashcardStudy(file, container);
+            else if (tab.dataset.view === 'raw') renderRawCSV(file, container);
+            else renderCSVTable(file, container);
+        });
+    });
+    
+    renderCSVTable(file, container);
+}
+
+function renderCSVTable(file, container) {
+    if (!file.data || file.data.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><div>Aucune donnée</div></div>';
+        return;
+    }
+    
+    const headers = Object.keys(file.data[0]).filter(k => k !== 'id');
+    
+    container.innerHTML = `
+        <div class="table-container" style="max-height: calc(100vh - 200px);">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        ${headers.map(h => `<th>${h}</th>`).join('')}
+                        <th style="width: 70px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="csvTableBody"></tbody>
+            </table>
+        </div>
+        <div class="mt-1 text-sm text-muted">${file.data.length} lignes • Double-clic pour éditer</div>
+    `;
+    
+    const tbody = document.getElementById('csvTableBody');
+    file.data.forEach((row, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="text-muted">${i + 1}</td>
+            ${headers.map(h => `
+                <td>
+                    <input type="text" value="${escapeHtml(row[h] || '')}" 
+                           onchange="updateCell(${file.id}, ${i}, '${h}', this.value)"
+                           style="width: 100%;">
+                </td>
+            `).join('')}
+            <td>
+                <div class="row-actions">
+                    <button class="btn btn-sm btn-icon" onclick="duplicateRow(${file.id}, ${i})" title="Dupliquer">📋</button>
+                    <button class="btn btn-sm btn-icon btn-danger" onclick="deleteRow(${file.id}, ${i})" title="Supprimer">🗑️</button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderFlashcardStudy(file, container) {
+    const cards = file.data.filter(d => d.question && d.answer);
+    if (cards.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📚</div><div>Aucune flashcard valide</div></div>';
+        return;
+    }
+    
+    let currentIndex = 0;
+    let flipped = false;
+    let shuffled = [...cards];
+    
+    const shuffle = () => {
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        currentIndex = 0;
+        flipped = false;
+        render();
+    };
+    
+    const render = () => {
+        const card = shuffled[currentIndex];
+        container.innerHTML = `
+            <div class="flashcard-container">
+                <div class="flashcard ${flipped ? 'flipped' : ''}" id="flashcard">
+                    <div class="flashcard-face">
+                        <div class="flashcard-question">${escapeHtml(card.question)}</div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-answer">${escapeHtml(card.answer)}</div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button class="btn" onclick="window.fcPrev()">⬅️ Précédent</button>
+                    <button class="btn btn-primary" onclick="window.fcFlip()">🔄 Retourner</button>
+                    <button class="btn" onclick="window.fcNext()">Suivant ➡️</button>
+                </div>
+                <div class="flashcard-counter">${currentIndex + 1} / ${shuffled.length}</div>
+                <div class="flashcard-progress">
+                    <div class="flashcard-progress-bar" style="width: ${((currentIndex + 1) / shuffled.length) * 100}%"></div>
+                </div>
+                <div class="mt-2">
+                    <button class="btn btn-sm" onclick="window.fcShuffle()">🔀 Mélanger</button>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('flashcard').addEventListener('click', () => {
+            flipped = !flipped;
+            render();
+        });
+    };
+    
+    window.fcFlip = () => { flipped = !flipped; render(); };
+    window.fcNext = () => { if (currentIndex < shuffled.length - 1) { currentIndex++; flipped = false; render(); } };
+    window.fcPrev = () => { if (currentIndex > 0) { currentIndex--; flipped = false; render(); } };
+    window.fcShuffle = shuffle;
+    
+    render();
+}
+
+function renderRawCSV(file, container) {
+    const headers = file.data?.[0] ? Object.keys(file.data[0]).filter(k => k !== 'id') : [];
+    const csvContent = file.data ? 
+        headers.join(',') + '\n' + file.data.map(row => headers.map(h => `"${(row[h] || '').replace(/"/g, '""')}"`).join(',')).join('\n')
+        : file.content;
+    
+    container.innerHTML = `
+        <textarea class="textarea mono" style="min-height: calc(100vh - 250px);" 
+                  onchange="updateRawCSV(${file.id}, this.value)">${escapeHtml(csvContent)}</textarea>
+    `;
+}
+
+function updateCell(fileId, rowIndex, key, value) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (file && file.data[rowIndex]) {
+        file.data[rowIndex][key] = value;
+        file.modified = new Date().toISOString();
+        saveState();
+    }
+}
+
+function addRow() {
+    const file = STATE.activeFile;
+    if (!file || !file.data) return;
+    
+    const template = file.data[0] ? Object.keys(file.data[0]).reduce((acc, k) => {
+        acc[k] = k === 'id' ? file.data.length + 1 : '';
+        return acc;
+    }, {}) : { id: 1, question: '', answer: '' };
+    
+    file.data.push(template);
+    file.modified = new Date().toISOString();
+    openFile(file.id);
+    saveState();
+    showToast('➕ Ligne ajoutée', 'success');
+}
+
+function deleteRow(fileId, rowIndex) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (file && file.data) {
+        file.data.splice(rowIndex, 1);
+        file.modified = new Date().toISOString();
+        openFile(fileId);
+        saveState();
+    }
+}
+
+function duplicateRow(fileId, rowIndex) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (file && file.data[rowIndex]) {
+        const newRow = { ...file.data[rowIndex], id: file.data.length + 1 };
+        file.data.splice(rowIndex + 1, 0, newRow);
+        file.modified = new Date().toISOString();
+        openFile(fileId);
+        saveState();
+        showToast('📋 Ligne dupliquée', 'success');
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// JSON EDITOR
+// ═══════════════════════════════════════════════════════════════════
+
+function renderJSONEditor(file, container, toolbar) {
+    toolbar.innerHTML = `
+        <div class="tabs">
+            <button class="tab active" data-view="tree">🌳 Arbre</button>
+            <button class="tab" data-view="raw">📝 Brut</button>
+        </div>
+        <button class="btn btn-sm" onclick="formatJSON()">✨ Formater</button>
+        <button class="btn btn-sm" onclick="exportFile(${file.id})">💾 Exporter</button>
+    `;
+    
+    toolbar.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            toolbar.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            if (tab.dataset.view === 'raw') renderRawJSON(file, container);
+            else renderJSONTree(file, container);
+        });
+    });
+    
+    renderJSONTree(file, container);
+}
+
+function renderJSONTree(file, container) {
+    const data = file.data || JSON.parse(file.content);
+    container.innerHTML = `<div class="json-tree" id="jsonTree"></div>`;
+    document.getElementById('jsonTree').appendChild(createJSONNode(data, '', file.id));
+}
+
+function createJSONNode(value, key, fileId, path = '') {
+    const el = document.createElement('div');
+    const currentPath = path ? `${path}.${key}` : key;
+    
+    if (value === null) {
+        el.innerHTML = key ? `<span class="json-key">"${key}"</span>: <span class="json-null">null</span>` : '<span class="json-null">null</span>';
+    } else if (typeof value === 'boolean') {
+        el.innerHTML = key ? `<span class="json-key">"${key}"</span>: <span class="json-boolean">${value}</span>` : `<span class="json-boolean">${value}</span>`;
+    } else if (typeof value === 'number') {
+        el.innerHTML = key ? `<span class="json-key">"${key}"</span>: <input class="json-editable json-number" type="number" value="${value}" onchange="updateJSON(${fileId}, '${currentPath}', this.value, 'number')">` 
+                          : `<input class="json-editable json-number" type="number" value="${value}">`;
+    } else if (typeof value === 'string') {
+        const displayValue = value.length > 100 ? value.substring(0, 100) + '...' : value;
+        el.innerHTML = key ? `<span class="json-key">"${key}"</span>: <input class="json-editable json-string" type="text" value="${escapeHtml(value)}" onchange="updateJSON(${fileId}, '${currentPath}', this.value, 'string')" title="${escapeHtml(value)}">`
+                          : `<input class="json-editable json-string" type="text" value="${escapeHtml(value)}">`;
+    } else if (Array.isArray(value)) {
+        el.className = 'json-expanded';
+        el.innerHTML = `${key ? `<span class="json-key">"${key}"</span>: ` : ''}<span class="json-toggle"></span><span class="json-bracket">[</span><span class="text-muted text-sm"> ${value.length} items</span>`;
+        const children = document.createElement('div');
+        children.className = 'json-children';
+        value.forEach((item, i) => {
+            children.appendChild(createJSONNode(item, i, fileId, currentPath));
+        });
+        el.appendChild(children);
+        el.innerHTML += '<span class="json-bracket">]</span>';
+        el.querySelector('.json-toggle').addEventListener('click', () => el.classList.toggle('json-collapsed'));
+    } else if (typeof value === 'object') {
+        el.className = 'json-expanded';
+        const keys = Object.keys(value);
+        el.innerHTML = `${key ? `<span class="json-key">"${key}"</span>: ` : ''}<span class="json-toggle"></span><span class="json-bracket">{</span><span class="text-muted text-sm"> ${keys.length} keys</span>`;
+        const children = document.createElement('div');
+        children.className = 'json-children';
+        keys.forEach(k => {
+            children.appendChild(createJSONNode(value[k], k, fileId, currentPath));
+        });
+        el.appendChild(children);
+        el.innerHTML += '<span class="json-bracket">}</span>';
+        el.querySelector('.json-toggle').addEventListener('click', () => el.classList.toggle('json-collapsed'));
+    }
+    
+    return el;
+}
+
+function renderRawJSON(file, container) {
+    const json = file.data ? JSON.stringify(file.data, null, 2) : file.content;
+    container.innerHTML = `
+        <textarea class="textarea mono" id="jsonRaw" style="min-height: calc(100vh - 250px);"
+                  onchange="updateRawJSON(${file.id}, this.value)">${escapeHtml(json)}</textarea>
+    `;
+}
+
+function updateJSON(fileId, path, value, type) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (!file) return;
+    
+    const data = file.data || JSON.parse(file.content);
+    const keys = path.split('.').filter(k => k);
+    let obj = data;
+    
+    for (let i = 0; i < keys.length - 1; i++) {
+        obj = obj[keys[i]];
+    }
+    
+    const lastKey = keys[keys.length - 1];
+    obj[lastKey] = type === 'number' ? Number(value) : value;
+    
+    file.data = data;
+    file.content = JSON.stringify(data, null, 2);
+    file.modified = new Date().toISOString();
+    saveState();
+}
+
+function updateRawJSON(fileId, value) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (!file) return;
+    
+    try {
+        file.data = JSON.parse(value);
+        file.content = value;
+        file.modified = new Date().toISOString();
+        saveState();
+        showToast('✅ JSON valide', 'success');
+    } catch (e) {
+        showToast('❌ JSON invalide', 'error');
+    }
+}
+
+function formatJSON() {
+    const textarea = document.getElementById('jsonRaw');
+    if (textarea) {
+        try {
+            const formatted = JSON.stringify(JSON.parse(textarea.value), null, 2);
+            textarea.value = formatted;
+            updateRawJSON(STATE.activeFile.id, formatted);
+        } catch (e) {
+            showToast('❌ JSON invalide', 'error');
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// TEXT/MARKDOWN EDITOR
+// ═══════════════════════════════════════════════════════════════════
+
+function renderTextEditor(file, container, toolbar) {
+    const isMD = file.type === 'md';
+    
+    toolbar.innerHTML = `
+        <div class="tabs">
+            <button class="tab" data-view="source">📝 Source</button>
+            ${isMD ? '<button class="tab active" data-view="split">⚡ Split</button>' : ''}
+            ${isMD ? '<button class="tab" data-view="preview">👁️ Aperçu</button>' : ''}
+        </div>
+        <button class="btn btn-sm" onclick="exportFile(${file.id})">💾 Exporter</button>
+    `;
+    
+    const renderView = (view) => {
+        if (view === 'preview' && isMD) {
+            container.innerHTML = `<div class="md-preview">${renderMarkdown(file.content)}</div>`;
+        } else if (view === 'split' && isMD) {
+            container.innerHTML = `
+                <div class="editor-content">
+                    <div class="editor-source">
+                        <textarea class="textarea mono" id="textSource" style="height: 100%; border: none;"
+                                  oninput="updateText(${file.id}, this.value)">${escapeHtml(file.content)}</textarea>
+                    </div>
+                    <div class="editor-preview md-preview" id="textPreview">${renderMarkdown(file.content)}</div>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <textarea class="textarea mono" id="textSource" style="min-height: calc(100vh - 250px);"
+                          oninput="updateText(${file.id}, this.value)">${escapeHtml(file.content)}</textarea>
+            `;
+        }
+    };
+    
+    toolbar.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            toolbar.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            renderView(tab.dataset.view);
+        });
+    });
+    
+    renderView(isMD ? 'split' : 'source');
+}
+
+function updateText(fileId, value) {
+    const file = STATE.files.find(f => f.id === fileId);
+    if (!file) return;
+    
+    file.content = value;
+    file.modified = new Date().toISOString();
+    
+    // Live preview update
+    const preview = document.getElementById('textPreview');
+    if (preview && file.type === 'md') {
+        preview.innerHTML = renderMarkdown(value);
+    }
+    
+    saveState();
+}
+
+function renderMarkdown(md) {
+    // Simple markdown renderer
+    return md
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+        .replace(/^\- (.*$)/gim, '<li>$1</li>')
+        .replace(/^\d+\. (.*$)/gim, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/^(.+)$/gm, (m) => m.startsWith('<') ? m : `<p>${m}</p>`);
+}
+
+function renderRawViewer(file, container, toolbar) {
+    toolbar.innerHTML = `<button class="btn btn-sm" onclick="exportFile(${file.id})">💾 Exporter</button>`;
+    container.innerHTML = `<pre class="mono" style="padding: 1rem; background: var(--bg-1); border-radius: var(--radius); overflow: auto;">${escapeHtml(file.content)}</pre>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════════════════════════
+
+function exportFile(id) {
+    const file = STATE.files.find(f => f.id === id);
+    if (!file) return;
+    
+    openModal('Exporter: ' + file.name, `
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem;">Format d'export:</label>
+            <select class="select" id="exportFormat">
+                <option value="original">${file.type.toUpperCase()} (original)</option>
+                <option value="json">JSON</option>
+                <option value="csv">CSV</option>
+                <option value="md">Markdown</option>
+                <option value="txt">Texte brut</option>
+            </select>
+        </div>
+    `, () => {
+        const format = document.getElementById('exportFormat').value;
+        doExport(file, format);
+    });
+}
+
+function doExport(file, format) {
+    let content, filename, type;
+    const baseName = file.name.replace(/\.[^.]+$/, '');
+    
+    switch (format) {
+        case 'json':
+            content = JSON.stringify(file.data || file.content, null, 2);
+            filename = baseName + '.json';
+            type = 'application/json';
+            break;
+        case 'csv':
+            if (file.data && Array.isArray(file.data)) {
+                const headers = Object.keys(file.data[0] || {}).filter(k => k !== 'id');
+                content = headers.join(',') + '\n' + 
+                    file.data.map(row => headers.map(h => `"${(row[h] || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
+            } else {
+                content = file.content;
+            }
+            filename = baseName + '.csv';
+            type = 'text/csv';
+            break;
+        case 'md':
+            if (file.data && Array.isArray(file.data) && file.data[0]?.question) {
+                content = '# Flashcards\n\n' + file.data.map((d, i) => 
+                    `## ${i + 1}. ${d.question}\n\n**Réponse:** ${d.answer}\n`
+                ).join('\n---\n\n');
+            } else if (file.data) {
+                content = '```json\n' + JSON.stringify(file.data, null, 2) + '\n```';
+            } else {
+                content = file.content;
+            }
+            filename = baseName + '.md';
+            type = 'text/markdown';
+            break;
+        case 'txt':
+            if (file.data && Array.isArray(file.data) && file.data[0]?.question) {
+                content = file.data.map((d, i) => `Q${i + 1}: ${d.question}\nR: ${d.answer}`).join('\n\n');
+            } else {
+                content = typeof file.data === 'object' ? JSON.stringify(file.data, null, 2) : file.content;
+            }
+            filename = baseName + '.txt';
+            type = 'text/plain';
+            break;
+        default:
+            content = file.content;
+            filename = file.name;
+            type = 'application/octet-stream';
+    }
+    
+    downloadFile(content, filename, type);
+    closeModal();
+    showToast(`💾 ${filename} exporté`, 'success');
+}
+
+function exportAll() {
+    if (STATE.files.length === 0) {
+        showToast('Aucun fichier à exporter', 'warning');
+        return;
+    }
+    
+    const data = {
+        exportDate: new Date().toISOString(),
+        files: STATE.files.map(f => ({
+            name: f.name,
+            type: f.type,
+            content: f.content,
+            data: f.data,
+            modified: f.modified
+        }))
+    };
+    
+    downloadFile(JSON.stringify(data, null, 2), `plaidoyer-export-${Date.now()}.json`, 'application/json');
+    showToast('💾 Tout exporté', 'success');
+}
+
+function downloadFile(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function exportActiveFile() {
+    if (STATE.activeFile) exportFile(STATE.activeFile.id);
+}
+
+function saveActiveFile() {
+    if (STATE.activeFile) {
+        saveState();
+        showToast('💾 Sauvegardé', 'success');
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// NEW FILE CREATION
+// ═══════════════════════════════════════════════════════════════════
+
+function newFlashcardSet() {
+    openModal('Nouveau jeu de flashcards', `
+        <div class="form-group">
+            <label>Nom du fichier:</label>
+            <input type="text" class="input" id="newFileName" value="flashcards.csv" style="margin-top: 0.5rem;">
+        </div>
+    `, () => {
+        const name = document.getElementById('newFileName').value || 'flashcards.csv';
+        const file = {
+            id: Date.now(),
+            name: name.endsWith('.csv') ? name : name + '.csv',
+            type: 'csv',
+            content: 'question,answer\n',
+            data: [{ id: 1, question: '', answer: '' }],
+            modified: new Date().toISOString()
+        };
+        STATE.files.push(file);
+        renderFileList();
+        updateStats();
+        openFile(file.id);
+        saveState();
+        closeModal();
+        showToast('📚 Jeu de cartes créé', 'success');
+    });
+}
+
+function newDocument() {
+    openModal('Nouveau document', `
+        <div class="form-group">
+            <label>Nom du fichier:</label>
+            <input type="text" class="input" id="newFileName" value="document.md" style="margin-top: 0.5rem;">
+        </div>
+        <div class="form-group">
+            <label>Type:</label>
+            <select class="select" id="newFileType" style="margin-top: 0.5rem;">
+                <option value="md">Markdown (.md)</option>
+                <option value="txt">Texte (.txt)</option>
+            </select>
+        </div>
+    `, () => {
+        const name = document.getElementById('newFileName').value || 'document';
+        const type = document.getElementById('newFileType').value;
+        const file = {
+            id: Date.now(),
+            name: name.includes('.') ? name : `${name}.${type}`,
+            type: type,
+            content: type === 'md' ? '# Nouveau document\n\nContenu ici...' : 'Contenu ici...',
+            data: null,
+            modified: new Date().toISOString()
+        };
+        STATE.files.push(file);
+        renderFileList();
+        updateStats();
+        openFile(file.id);
+        saveState();
+        closeModal();
+        showToast('📝 Document créé', 'success');
+    });
+}
+
+function newDataset() {
+    openModal('Nouveau dataset', `
+        <div class="form-group">
+            <label>Nom du fichier:</label>
+            <input type="text" class="input" id="newFileName" value="data.json" style="margin-top: 0.5rem;">
+        </div>
+    `, () => {
+        const name = document.getElementById('newFileName').value || 'data.json';
+        const file = {
+            id: Date.now(),
+            name: name.endsWith('.json') ? name : name + '.json',
+            type: 'json',
+            content: '{\n  "title": "Nouveau dataset",\n  "items": []\n}',
+            data: { title: "Nouveau dataset", items: [] },
+            modified: new Date().toISOString()
+        };
+        STATE.files.push(file);
+        renderFileList();
+        updateStats();
+        openFile(file.id);
+        saveState();
+        closeModal();
+        showToast('📋 Dataset créé', 'success');
+    });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// DEMO DATA
+// ═══════════════════════════════════════════════════════════════════
+
+function loadDemoData() {
+    // Demo flashcards
+    const flashcards = {
+        id: Date.now(),
+        name: 'flashcards-arizona.csv',
+        type: 'csv',
+        content: '',
+        data: [
+            { id: 1, question: "Comment appelle-t-on la coalition gouvernementale fédérale formée en février 2025 en Belgique ?", answer: "La coalition Arizona." },
+            { id: 2, question: "Qui occupe le poste de Premier ministre au sein du gouvernement Arizona en 2026 ?", answer: "Bart De Wever (N-VA)." },
+            { id: 3, question: "Quels sont les cinq partis politiques qui composent la coalition Arizona ?", answer: "N-VA, MR, Les Engagés, CD&V et Vooruit." },
+            { id: 4, question: "À quel montant s'élève l'effort budgétaire total projeté par le gouvernement Arizona d'ici 2029 ?", answer: "23 milliards d'euros." },
+            { id: 5, question: "La réforme phare du chômage de la coalition Arizona limite les allocations à une durée de ___ mois.", answer: "24 mois." },
+            { id: 6, question: "Combien de personnes sont potentiellement impactées par la limitation du chômage ?", answer: "90.000 personnes." },
+            { id: 7, question: "Quel article de la Constitution belge garantit le droit à une vie digne ?", answer: "L'article 23." },
+            { id: 8, question: "Que signifie l'acronyme RIS ?", answer: "Revenu d'Intégration Sociale." },
+            { id: 9, question: "Que signifie l'acronyme BIM ?", answer: "Bénéficiaire de l'Intervention Majorée." },
+            { id: 10, question: "Quel parti propose une 'taxe des millionnaires' comme alternative ?", answer: "Le PTB." }
+        ],
+        modified: new Date().toISOString()
+    };
+    
+    // Demo plaidoyer JSON
+    const plaidoyer = {
+        id: Date.now() + 1,
+        name: 'plaidoyer-arizona.json',
+        type: 'json',
+        content: '',
+        data: {
+            project: {
+                name: "STOP Arizona — Défense du Modèle Social Belge",
+                created: "2026-01-15",
+                status: "actif"
+            },
+            domino: {
+                vision: "D'ici fin 2027, obtenir l'annulation de la limitation des allocations chômage à 24 mois",
+                obstacles: ["Majorité parlementaire Arizona solide", "Contrainte budgétaire de 23 milliards €", "Discours dominant sur les 'profiteurs'"],
+                ressources: ["Front commun syndical (1,5M membres)", "Recours constitutionnel en cours", "Réseau associatif (BAPN, RWLP)"]
+            },
+            smart: [
+                { objectif: "Obtenir un moratoire sur les exclusions", echeance: "1er mars 2026", statut: "en cours" },
+                { objectif: "Documenter 1000 témoignages", echeance: "décembre 2026", statut: "planifié" },
+                { objectif: "Mobiliser 50.000 personnes", echeance: "printemps 2026", statut: "planifié" }
+            ]
+        },
+        modified: new Date().toISOString()
+    };
+    
+    STATE.files.push(flashcards, plaidoyer);
+    renderFileList();
+    updateStats();
+    openFile(flashcards.id);
+    saveState();
+    showToast('🎯 Données démo chargées', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════════════════════════════
+
+function updateStats() {
+    document.getElementById('statFiles').textContent = STATE.files.length;
+    const totalItems = STATE.files.reduce((acc, f) => acc + (f.data?.length || 0), 0);
+    document.getElementById('statItems').textContent = totalItems;
+}
+
+function updateContextPanel(file) {
+    const panel = document.getElementById('contextPanel');
+    const title = document.getElementById('contextPanelTitle');
+    const body = document.getElementById('contextPanelBody');
+    
+    panel.style.display = 'block';
+    title.innerHTML = `ℹ️ ${file.name}`;
+    
+    const stats = [];
+    if (file.data?.length) stats.push(`${file.data.length} items`);
+    if (file.content) stats.push(`${file.content.length} caractères`);
+    stats.push(`Modifié: ${new Date(file.modified).toLocaleString('fr-FR')}`);
+    
+    body.innerHTML = `
+        <div class="text-sm">
+            ${stats.map(s => `<div style="margin-bottom: 0.3rem;">• ${s}</div>`).join('')}
+        </div>
+    `;
+}
+
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+function openModal(title, content, onConfirm) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = content;
+    document.getElementById('modalOverlay').classList.add('active');
+    document.getElementById('modalConfirm').onclick = onConfirm;
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function escapeHtml(str) {
+    if (typeof str !== 'string') return str;
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════════════════════════════
+
+function saveState() {
+    try {
+        localStorage.setItem('plaidoyerWorkstation', JSON.stringify({
+            files: STATE.files,
+            theme: STATE.theme
+        }));
+    } catch (e) {
+        console.error('Save error:', e);
+    }
+}
+
+function loadState() {
+    try {
+        const saved = localStorage.getItem('plaidoyerWorkstation');
+        if (saved) {
+            const data = JSON.parse(saved);
+            STATE.files = data.files || [];
+            STATE.theme = data.theme || 'dark';
+            setTheme(STATE.theme);
+        }
+    } catch (e) {
+        console.error('Load error:', e);
+    }
+}
+</script>
+</body>
+</html>
